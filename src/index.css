@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+/* Cores do projeto: azul e vermelho acadêmicos, com verde e laranja só para o resultado.
+   light-dark(claro, escuro) troca sozinho conforme o tema do aparelho. */
+:root {
+  color-scheme: light dark;
+  --c-page: light-dark(#ffffff, #0a0f1e);
+  --c-card: light-dark(#ffffff, #111a2e);
+  --c-soft: light-dark(#f1f4fa, #172038);
+  --c-ink: light-dark(#0d1530, #eef2fb);
+  --c-mut: light-dark(#55607a, #a3aec4);
+  --c-line: light-dark(#dce2ed, #26314b);
+  --c-faixa: light-dark(#0b1b4d, #0a1638);
+  --c-noite: light-dark(#0b1b4d, #13235a);
+  --c-azul: light-dark(#0f3fa8, #8fb0ff);
+  --c-azul-f: light-dark(#1142b4, #2f5ee0);
+  --c-verm: light-dark(#c41d27, #ff7f84);
+  --c-verm-f: light-dark(#d7262e, #df3b44);
+  --c-amb: light-dark(#a44a06, #fbbf24);
+  --c-amb-f: light-dark(#b45309, #c46a0a);
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+@theme inline {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --color-page: var(--c-page);
+  --color-card: var(--c-card);
+  --color-soft: var(--c-soft);
+  --color-ink: var(--c-ink);
+  --color-mut: var(--c-mut);
+  --color-line: var(--c-line);
+  --color-faixa: var(--c-faixa);
+  --color-noite: var(--c-noite);
+  --color-azul: var(--c-azul);
+  --color-azul-f: var(--c-azul-f);
+  --color-verm: var(--c-verm);
+  --color-verm-f: var(--c-verm-f);
+  --color-amb: var(--c-amb);
+  --color-amb-f: var(--c-amb-f);
+}
+
+/* Cores vivas do painel escuro do resultado (iguais nos dois temas) */
+@theme {
+  --color-luz-n1: #6f98ff;
+  --color-luz-n2: #ff5a61;
+  --color-luz-n3: #f6a92c;
+  --color-luz-ok: #4ade80;
+  --color-luz-bad: #ff7a7e;
+  --color-luz-amb: #fbbf24;
+  --color-luz-azul: #a9c1ff;
+
+  --animate-entrar: entrar 0.35s ease-out;
+  @keyframes entrar {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--c-page);
+    color: var(--c-ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+}
+
+/* Margem lateral que respeita o entalhe do iPhone */
+@utility gutter {
+  padding-left: max(5vw, 16px, env(safe-area-inset-left, 0px));
+  padding-right: max(5vw, 16px, env(safe-area-inset-right, 0px));
+}
+
+/* Listras das amostras da legenda (no painel escuro) */
+@utility listra-ok {
+  background: repeating-linear-gradient(135deg, rgb(74 222 128 / 0.75) 0 3px, rgb(74 222 128 / 0.2) 3px 6px);
+}
+@utility listra-max {
+  background: repeating-linear-gradient(135deg, rgb(255 255 255 / 0.5) 0 3px, rgb(255 255 255 / 0.12) 3px 6px);
+}
+
+@layer components {
+  .campo {
+    @apply h-15 w-full rounded-2xl border-[1.5px] border-line bg-page text-center font-display text-[28px] font-semibold text-ink lining-nums tabular-nums
+      transition placeholder:font-sans placeholder:text-base placeholder:font-medium placeholder:text-mut
+      hover:border-mut focus:border-azul focus:outline-4 focus:outline-azul/20
+      disabled:cursor-not-allowed disabled:opacity-50
+      aria-invalid:border-verm;
+  }
+}
